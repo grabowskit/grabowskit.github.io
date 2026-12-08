@@ -28,3 +28,41 @@
   q.addEventListener('input', run);
   run();
 })();
+
+// Named PostHog events for outbound links, file downloads and email links.
+(function () {
+  var FILE_RE = /\.(pdf|zip|docx?|pptx?|xlsx?|csv)$/i;
+  var NAMED = { 'linkedin.com': 'linkedin', 'github.com': 'github', 'youtube.com': 'youtube', 'youtu.be': 'youtube' };
+
+  function destination(host) {
+    host = host.replace(/^www\./, '');
+    for (var d in NAMED) {
+      if (host === d || host.slice(-(d.length + 1)) === '.' + d) return NAMED[d];
+    }
+    return 'other';
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !window.posthog) return;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    var props = {
+      url: url.href,
+      link_text: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 100),
+      page: location.pathname
+    };
+    var opts = { transport: 'sendBeacon' };
+
+    if (url.protocol === 'mailto:') {
+      window.posthog.capture('email_link_clicked', props, opts);
+    } else if (FILE_RE.test(url.pathname)) {
+      props.file_name = decodeURIComponent(url.pathname.split('/').pop());
+      window.posthog.capture('file_downloaded', props, opts);
+    } else if (/^https?:$/.test(url.protocol) && url.hostname !== location.hostname) {
+      props.domain = url.hostname.replace(/^www\./, '');
+      props.destination = destination(url.hostname);
+      window.posthog.capture('outbound_link_clicked', props, opts);
+    }
+  }, true);
+})();
