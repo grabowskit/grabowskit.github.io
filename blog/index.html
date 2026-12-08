@@ -1,0 +1,30 @@
+---
+layout: default
+title: Writing
+permalink: /blog/
+description: Posts on building products and solving problems with AI.
+---
+<header class="hero">
+<h1>Writing</h1>
+<p class="lede">How I use AI to build products and solve problems, written up after each build.</p>
+</header>
+<section>
+{% if site.posts.size > 0 %}
+<ul class="rows">
+{% for post in site.posts %}
+<li class="row"><a href="{{ post.url }}"><span class="kind">Post</span><span class="main"><span class="title">{{ post.title }}</span><span class="blurb">{{ post.description | default: post.excerpt | strip_html | truncate: 160 }}</span></span><span class="meta">{{ post.date | date: "%b %-d, %Y" }}</span></a></li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty">The first post is on its way. Until then, the work pages below have everything I've published elsewhere.</p>
+{% endif %}
+</section>
+<section>
+<h2>Published elsewhere</h2>
+<div class="cards">
+{% assign works = site.work | sort: "order" %}
+{% for w in works %}{% if w.links %}
+<a class="card" href="{{ w.url }}"><strong>{{ w.title }}</strong><span>{% if w.links.size > 1 %}{{ w.links.size }} posts, talks and videos{% else %}{{ w.card }}{% endif %}</span><span class="muted">{{ w.years }}</span></a>
+{% endif %}{% endfor %}
+</div>
+</section>

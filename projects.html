@@ -1,0 +1,28 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+description: Things I've built with AI.
+---
+<header class="hero">
+<h1>Things I've built with AI</h1>
+<p class="lede">Side projects where an AI model did most of the typing and I did the deciding. Each one gets a short description, and a write-up when there's a story worth telling.</p>
+</header>
+<section>
+<div class="cards">
+{% for p in site.data.projects %}{% unless p.draft %}
+<div class="card">
+<strong>{{ p.name }}</strong>
+<span>{{ p.description }}</span>
+<span class="muted">{{ p.status }}, {{ p.year }}</span>
+{% if p.url or p.post or p.videos %}
+<span class="links">
+{% if p.url %}<a href="{{ p.url }}">Open it</a>{% endif %}
+{% if p.post %}<a href="{{ p.post }}">Read the write-up</a>{% endif %}
+{% for v in p.videos %}<a href="https://www.youtube.com/watch?v={{ v.youtube }}">Watch: {{ v.title }}</a>{% endfor %}
+</span>
+{% endif %}
+</div>
+{% endunless %}{% endfor %}
+</div>
+</section>

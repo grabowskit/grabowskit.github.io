@@ -1,415 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thomas Grabowski - Product Manager, AI & Enterprise Software</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon-180.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <div class="container">
-        <!-- Navigation -->
-        <nav class="top-nav">
-            <a href="#recent-work">Recent Work</a>
-            <a href="#writing">Writing & Talks</a>
-            <a href="#contact">Contact</a>
-        </nav>
+---
+layout: default
+description: Tom's Notebook. Notes, side projects, and write-ups on how I'm using AI to build things, plus 25 years of PM work across logs, machine learning, AI, and developer tools.
+---
+{% assign works = site.work | sort: "order" %}
+<header class="hero">
+<h1>Tom's Notebook</h1>
+<p class="lede">Notes, side projects, and write-ups on how I'm using AI to build things. I'm a product manager with 25 years across logs, machine learning, AI, and developer tools, and I put this here to share ideas and get feedback.</p>
+</header>
 
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-content">
-                <img src="assets/img/tomg-circle.png" alt="Thomas Grabowski" class="hero-image">
-                <div class="hero-text">
-                    <h1 class="hero-title">Thomas Grabowski</h1>
-                    <p class="hero-subtitle">Product Manager, AI</p>
-                    <p class="hero-description">
-                        I enjoy working with open source, community driven software companies that build products that change people's lives.
-                    </p>
-                </div>
-            </div>
-        </section>
+<section class="finder" aria-label="Search this site">
+<label class="sr" for="q">Search posts, projects, talks and videos</label>
+<input id="q" type="search" placeholder="Search posts, projects, talks and videos" autocomplete="off">
+<p id="count" class="count" aria-live="polite"></p>
+<ul id="results" class="rows">
+{% for post in site.posts %}
+<li class="row" data-default><a href="{{ post.url }}"><span class="kind">Post</span><span class="main"><span class="title">{{ post.title }}</span><span class="blurb">{{ post.description | default: post.excerpt | strip_html | truncate: 140 }}</span></span><span class="meta">{{ post.date | date: "%b %Y" }}</span></a></li>
+{% endfor %}
+{% for p in site.data.projects %}{% unless p.draft %}
+<li class="row" data-default><a href="/projects/"><span class="kind">Project</span><span class="main"><span class="title">{{ p.name }}</span><span class="blurb">{{ p.description }}</span></span><span class="meta">{{ p.status }}</span></a></li>
+{% endunless %}{% endfor %}
+{% for w in works %}{% for l in w.links %}
+{% if l.youtube %}{% assign href = "https://www.youtube.com/watch?v=" | append: l.youtube %}{% else %}{% assign href = l.url %}{% endif %}
+<li class="row"{% if l.featured %} data-default{% endif %}><a href="{{ href }}"><span class="kind">{{ l.type }}</span><span class="main"><span class="title">{{ l.title }}</span>{% if l.note %}<span class="blurb">{{ l.note }}</span>{% endif %}</span><span class="meta">{{ w.short }}, {{ l.date }}</span></a></li>
+{% endfor %}{% endfor %}
+</ul>
+<p id="empty" class="empty" hidden>Nothing matches that. Clear the search to see the highlights again.</p>
+</section>
 
-        <!-- Main Content -->
-        <section class="content">
-            <div class="section about">
-                <h2>What I Do</h2>
-                <p>
-                    I specialize in enterprise software product management with a focus on <strong>AI, Search, and Observability</strong>.
-                    My approach centers on understanding how engineers work and building features that enhance their daily workflows.
-                </p>
-                <p>
-                    I've shipped products at companies ranging from emerging startups to enterprise-scale deployments,
-                    always prioritizing rapid learning and rapid shipping to deliver features that engineers love and actually use.
-                </p>
-            </div>
+<section id="work">
+<h2>Work</h2>
+<div class="cards">
+{% for w in works %}
+<a class="card" href="{{ w.url }}"><strong>{{ w.title }}</strong><span>{{ w.card }}</span><span class="muted">{{ w.years }}{% if w.links.size > 1 %}, {{ w.links.size }} posts, talks and videos{% endif %}</span></a>
+{% endfor %}
+</div>
+</section>
 
-            <!-- Current Work -->
-            <div class="section current-work" id="recent-work">
-                <h2>Current project I'm exploring</h2>
-                <div class="project-highlight">
-                    <div class="job-header">
-                        <h3>Founder</h3>
-                        <p class="company"><a href="https://codepathfinder.com" target="_blank" class="company-link">CodePathfinder</a></p>
-                    </div>
-                    <p class="job-description">
-                        Building an intelligent context layer that enables AI to navigate code effectively. CodePathfinder serves
-                        as a semantic intelligence platform, making codebases accessible beyond just developers and democratizing
-                        access to code knowledge across entire organizations.
-                    </p>
-                    <p class="philosophy">
-                        Code represents ground truth for numerous business tasks, yet it remains siloed as developer-only knowledge.
-                        CodePathfinder breaks down these barriers by providing AI-powered code intelligence that enables teams across
-                        the organization—from product managers to support engineers—to leverage code insights for their work.
-                    </p>
-                    <ul class="video-thumbnails">
-                        <li>
-                            <a href="https://youtu.be/5gYaEsZvZ4A" target="_blank" rel="noopener" class="video-thumb-link">
-                                <img src="https://img.youtube.com/vi/5gYaEsZvZ4A/hqdefault.jpg" alt="CodePathfinder Introduction" width="320" height="180" loading="lazy">
-                                <span class="video-thumb-title">CodePathfinder Introduction</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://youtu.be/zb2CJUskLgg" target="_blank" rel="noopener" class="video-thumb-link">
-                                <img src="https://img.youtube.com/vi/zb2CJUskLgg/hqdefault.jpg" alt="Skills and Github additions to Codepathfinder" width="320" height="180" loading="lazy">
-                                <span class="video-thumb-title">Skills and Github additions to Codepathfinder</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-
-                <h2>Recent Work</h2>
-                <div class="job">
-                    <div class="job-header">
-                        <h3>Staff Product Manager, AI</h3>
-                        <p class="company"><a href="https://www.getdbt.com" target="_blank" class="company-link">dbt Labs</a> (2024-2025)</p>
-                    </div>
-                    <p class="job-description">
-                        Led the development and launch of AI-powered tools for analytics engineers, helping thousands
-                        of users enhance their workflows through intelligent automation and assistance.
-                    </p>
-
-                    <h4>Key Launches</h4>
-                    <div class="key-launches-grid">
-                        <a href="assets/pdf/Structured_for_Intelligence-dbt.pdf" target="_blank" rel="noopener" class="key-launch-card">
-                            <div class="key-launch-thumb">
-                                <img src="assets/img/structured-for-intelligence-cover.png" alt="Structured for Intelligence – O'Reilly Report" width="400" height="225" loading="lazy">
-                            </div>
-                            <div class="key-launch-body">
-                                <h5 class="key-launch-title">Structured for Intelligence</h5>
-                                <p class="key-launch-desc">Co-authored at dbt Labs. Why AI needs governed, discoverable, and provisioned data—and how to get there.</p>
-                            </div>
-                        </a>
-                        <div class="key-launch-card key-launch-card-split">
-                            <a href="https://www.youtube.com/watch?v=jbmitdc540M" target="_blank" rel="noopener" class="key-launch-thumb-link" aria-label="Watch dbt Copilot on YouTube">
-                                <div class="key-launch-thumb">
-                                    <img src="https://img.youtube.com/vi/jbmitdc540M/hqdefault.jpg" alt="dbt Copilot" width="400" height="225" loading="lazy">
-                                </div>
-                            </a>
-                            <a href="https://www.getdbt.com/blog/dbt-copilot-is-ga" target="_blank" rel="noopener" class="key-launch-body-link">
-                                <div class="key-launch-body">
-                                    <h5 class="key-launch-title">dbt Copilot</h5>
-                                    <p class="key-launch-desc">AI-powered coding assistant in the analytics workflow—better SQL, documentation, and semantic layer, with one click.</p>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="key-launch-card key-launch-card-split">
-                            <a href="https://www.youtube.com/watch?v=fJ-72qOA7BE" target="_blank" rel="noopener" class="key-launch-thumb-link" aria-label="Watch dbt MCP Server on YouTube">
-                                <div class="key-launch-thumb">
-                                    <img src="https://img.youtube.com/vi/fJ-72qOA7BE/hqdefault.jpg" alt="dbt MCP Server" width="400" height="225" loading="lazy">
-                                </div>
-                            </a>
-                            <a href="https://docs.getdbt.com/blog/introducing-dbt-mcp-server" target="_blank" rel="noopener" class="key-launch-body-link">
-                                <div class="key-launch-body">
-                                    <h5 class="key-launch-title">dbt MCP</h5>
-                                    <p class="key-launch-desc">Model Context Protocol server—one gateway for AI tools to use your dbt context: models, lineage, semantic layer, and more.</p>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="key-launch-card key-launch-card-split">
-                            <a href="https://www.youtube.com/watch?v=VMkRXWkEcKk" target="_blank" rel="noopener" class="key-launch-thumb-link" aria-label="Watch dbt Agents on YouTube">
-                                <div class="key-launch-thumb">
-                                    <img src="https://img.youtube.com/vi/VMkRXWkEcKk/hqdefault.jpg" alt="dbt Agents" width="400" height="225" loading="lazy">
-                                </div>
-                            </a>
-                            <a href="https://www.getdbt.com/blog/dbt-agents-remote-dbt-mcp-server-trusted-ai-for-analytics" target="_blank" rel="noopener" class="key-launch-body-link">
-                                <div class="key-launch-body">
-                                    <h5 class="key-launch-title">dbt Agents</h5>
-                                    <p class="key-launch-desc">Native AI agents on dbt: Discovery, Analysis, Orchestration—governed, auditable, and built on your structured context.</p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <h4>Product Philosophy</h4>
-                    <p class="philosophy">
-                        My approach focuses on shipping features that enhance engineers' jobs and building products they love and
-                        use to improve their daily work. The best products understand the workflows engineers already trust and make
-                        them better, not more complicated.
-                    </p>
-
-                    <div class="team-highlight">
-                        <p><em>This work was made possible through collaboration with exceptional teams across AI engineering,
-                        GTM, Marketing, Documentation, Data, and Product—demonstrating the cross-functional coordination
-                        essential for successful enterprise AI product launches.</em></p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Previous Experience -->
-            <div class="section experience">
-                <h2>Previous Experience</h2>
-                <div class="job">
-                    <div class="job-header">
-                        <h3>Principal Product Manager, Machine Learning & AI</h3>
-                        <p class="company"><a href="https://www.elastic.co" target="_blank" class="company-link">Elastic</a> (2017-2024)</p>
-                    </div>
-                    <p class="job-description">
-                        Built and scaled AI/ML features across Elastic's Observability, Security, and Search products.
-                        Led go-to-market for multiple major releases, created extensive educational content, and helped
-                        thousands of customers implement machine learning in production.
-                    </p>
-
-                    <h4>Videos & talks</h4>
-                    <ul class="video-thumbnails">
-                        <li>
-                            <a href="https://www.youtube.com/watch?v=Ca4_5AMvboU" target="_blank" rel="noopener" class="video-thumb-link">
-                                <img src="https://img.youtube.com/vi/Ca4_5AMvboU/hqdefault.jpg" alt="ElasticOn - Anomaly Detection workflow" width="320" height="180" loading="lazy">
-                                <span class="video-thumb-title">ElasticOn – Anomaly Detection workflow</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.youtube.com/watch?v=NfOTq3X_pcg" target="_blank" rel="noopener" class="video-thumb-link">
-                                <img src="https://img.youtube.com/vi/NfOTq3X_pcg/hqdefault.jpg" alt="Elastic Observability" width="320" height="180" loading="lazy">
-                                <span class="video-thumb-title">Elastic Observability</span>
-                            </a>
-                        </li>
-                    </ul>
-                    <p><a href="https://www.elastic.co/blog/author/tom-grabowski" target="_blank" rel="noopener" class="view-all-link">More articles & videos at Elastic →</a></p>
-                </div>
-
-                <h2>Startup/Founding Experience</h2>
-
-                <div class="job">
-                    <div class="job-header">
-                        <h3>Founding CEO, VP Product</h3>
-                        <p class="company"><a href="https://en.wikipedia.org/wiki/LogLogic" target="_blank" class="company-link">LogLogic</a> (2002-2012)</p>
-                    </div>
-                    <p class="job-description">
-                        Co-founded LogLogic, a pioneering provider of scalable log management and security intelligence solutions
-                        for enterprise and cloud environments. Built one of the industry's first platforms specifically designed
-                        to help IT administrators automate log data management and diagnose system problems at scale.
-                    </p>
-
-                    <div class="startup-outcome">
-                        <p><strong><a href="https://www.crunchbase.com/organization/loglogic" target="_blank" rel="noopener">Investors</a>:</strong> Investors in LogLogic included <a href="https://www.crunchbase.com/organization/sequoia-capital" target="_blank" rel="noopener">Sequoia Capital</a>, <a href="https://www.crunchbase.com/organization/telesoft-partners" target="_blank" rel="noopener">TeleSoft Partners</a>, <a href="https://www.crunchbase.com/organization/worldview-technology-partners" target="_blank" rel="noopener">Worldview Technology Partners</a>, <a href="https://www.crunchbase.com/organization/invesco" target="_blank" rel="noopener">Invesco Private Capital</a>, <a href="https://www.crunchbase.com/organization/focus-ventures" target="_blank" rel="noopener">Focus Ventures</a>, and <a href="https://www.crunchbase.com/organization/sap-ventures" target="_blank" rel="noopener">SAP Ventures</a></p>
-                        <p><strong>Acquisition:</strong> <a href="https://www.securityweek.com/tibco-completes-130-million-acquisition-loglogic/" target="_blank">Acquired by TIBCO Software</a>
-                        in April 2012 for $130 million. At acquisition, LogLogic served over 1,000 enterprise customers worldwide.</p>
-                    </div>
-                </div>
-
-                <div class="job">
-                    <div class="job-header">
-                        <h3>Founding CEO, VP Product</h3>
-                        <p class="company"><a href="https://www.crunchbase.com/organization/rapidengines" target="_blank" class="company-link">RapidEngines</a> (2011-2014)</p>
-                    </div>
-                    <p class="job-description">
-                        Co-founded RapidEngines (formerly Rapid IO), a provider of highly scalable log analytics software
-                        that helped companies manage and better utilize high-volume application log data. Built solutions
-                        enabling applications to run faster while quickly identifying security concerns.
-                    </p>
-
-                    <div class="startup-outcome">
-                        <p><strong>Funding:</strong> <a href="https://www.crunchbase.com/organization/rapidengines" target="_blank" rel="noopener">Raised $1.38M</a> from <a href="https://www.eldoradoventures.com" target="_blank">El Dorado Ventures</a>,
-                        <a href="https://rallyventures.com" target="_blank">Rally Ventures</a>, and Vesbridge Partners</p>
-                        <p><strong>Acquisition:</strong> <a href="https://www.businesswire.com/news/home/20140410005415/en/SevOne-Acquires-Log-Analytics-Provider-RapidEngines" target="_blank">Acquired by SevOne</a>
-                        in March 2014. This was SevOne's first acquisition after their $150M funding round from Bain Capital.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Thought Leadership -->
-            <div class="section writing" id="writing">
-                <h2>Selected Writing & Talks</h2>
-
-                <div class="writing-category">
-                    <h3>dbt Labs (2025)</h3>
-                    <ul class="writing-list">
-                        <li>
-                            <strong><a href="assets/pdf/Structured_for_Intelligence-dbt.pdf" target="_blank" rel="noopener">Structured for Intelligence</a></strong> (O'Reilly, co-authored at dbt Labs)
-                            <span class="date">– Book</span>
-                        </li>
-                        <li>
-                            <a href="https://www.getdbt.com/blog/dbt-agents-remote-dbt-mcp-server-trusted-ai-for-analytics" target="_blank">
-                                dbt Agents & Remote dbt MCP Server: Trusted AI for Analytics
-                            </a>
-                            <span class="date">- Oct 22, 2025</span>
-                        </li>
-                        <li>
-                            <a href="https://www.getdbt.com/blog/dbt-copilot-is-ga" target="_blank">
-                                dbt Copilot is GA
-                            </a>
-                            <span class="date">- Mar 19, 2025</span>
-                        </li>
-                        <li>
-                            <a href="https://www.getdbt.com/blog/why-your-ai-will-fail-without-a-semantic-layer" target="_blank">
-                                Why Your AI Will Fail Without a Semantic Layer
-                            </a>
-                            <span class="date">- Jan 31, 2025</span>
-                        </li>
-                        <li>
-                            <a href="https://www.getdbt.com/resources/webinars/build-reliable-ai-agents-with-the-dbt-mcp-server" target="_blank">
-                                Webinar: Build Reliable AI Agents with the dbt MCP Server
-                            </a>
-                            <span class="date">- Aug 2025</span>
-                        </li>
-                        <li>
-                            <a href="https://www.getdbt.com/resources/webinars/ai-powered-conversational-analytics-with-the-dbt-mcp-server" target="_blank">
-                                Webinar: AI-Powered Conversational Analytics with the dbt MCP Server
-                            </a>
-                            <span class="date">- Oct 2025</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="writing-category">
-                    <h3>Elastic (2023-2024)</h3>
-                    <ul class="writing-list">
-                        <li>
-                            <a href="https://www.elastic.co/blog/whats-new-elastic-observability-8-15-0" target="_blank">
-                                Elastic Observability 8.15: AI Assistant, OTel, and log quality enhancements
-                            </a>
-                            <span class="date">- Aug 2024</span>
-                        </li>
-                        <li>
-                            <a href="https://www.elastic.co/blog/whats-new-elastic-observability-8-14-0" target="_blank">
-                                Elastic Observability 8.14: SLO, AI Assistant, and Universal Profiling
-                            </a>
-                            <span class="date">- Jun 2024</span>
-                        </li>
-                        <li>
-                            <a href="https://www.elastic.co/virtual-events/introduction-to-slos" target="_blank">
-                                An introduction to SLOs: Improving service delivery and operational performance
-                            </a>
-                            <span class="date">- Apr 2024</span>
-                        </li>
-                        <li>
-                            <a href="https://www.elastic.co/blog/whats-new-elastic-observability-8-12-0" target="_blank">
-                                Elastic Observability 8.12: GA for AI Assistant, SLO, and Mobile APM
-                            </a>
-                            <span class="date">- Jan 2024</span>
-                        </li>
-                        <li>
-                            <a href="https://www.elastic.co/observability-labs/blog/sre-troubleshooting-ai-assistant-observability-runbooks" target="_blank">
-                                Enhancing SRE troubleshooting with AI Assistant for Observability
-                            </a>
-                            <span class="date">- Nov 2023</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="writing-category">
-                    <h3>AI/ML Adoption & Use Cases</h3>
-                    <ul class="writing-list">
-                        <li>
-                            <a href="https://www.elastic.co/blog/aiops-use-cases-observability-operations" target="_blank">
-                                Using AIOps for automation and efficiency in observability and IT operations
-                            </a>
-                            <span class="date">- Jan 2023</span>
-                        </li>
-                        <li>
-                            <a href="https://www.elastic.co/blog/introduction-to-nlp-with-pytorch-models" target="_blank">
-                                Introduction to modern natural language processing with PyTorch in Elasticsearch
-                            </a>
-                            <span class="date">- Feb 2022</span>
-                        </li>
-                        <li>
-                            <a href="https://www.elastic.co/blog/using-elastic-machine-learning-rare-analysis-to-hunt-for-the-unusual" target="_blank">
-                                Using Elastic machine learning rare analysis to hunt for the unusual
-                            </a>
-                            <span class="date">- Mar 2021</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="writing-category">
-                    <h3>Webinars & Video Content</h3>
-                    <ul class="writing-list">
-                        <li>
-                            <a href="https://www.elastic.co/virtual-events/introduction-to-nlp-models-and-vector-search" target="_blank">
-                                Introduction to NLP models and vector search (Parts I & II)
-                            </a>
-                            <span class="date">- 2022</span>
-                        </li>
-                        <li>
-                            <a href="https://youtu.be/zb2CJUskLgg" target="_blank">
-                                Skills and Github additions to Codepathfinder
-                            </a>
-                            <span class="date">- 2025</span>
-                        </li>
-                        <li>
-                            <a href="https://youtu.be/Ca4_5AMvboU" target="_blank">
-                                ElasticOn - Anomaly Detection workflow
-                            </a>
-                            <span class="date">- 2021</span>
-                        </li>
-                        <li>
-                            <a href="https://www.elastic.co/de/webinars/introduction-to-supervised-machine-learning-in-elastic" target="_blank">
-                                Introduction to supervised machine learning in Elastic
-                            </a>
-                            <span class="date">- 2020</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="cta-section">
-                    <p><a href="portfolio.html" class="view-all-link">View complete portfolio →</a></p>
-                </div>
-            </div>
-
-            <!-- Contact -->
-            <div class="section contact-section" id="contact">
-                <h2>Contact</h2>
-                <p class="section-intro">Get in touch for speaking, advisory, or product collaboration.</p>
-                <!-- Replace YOUR_FORM_ID with your Formspree form ID (create one at formspree.io) -->
-                <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-                    <input type="hidden" name="_subject" value="Contact from grabowskit.github.io">
-                    <label for="contact-name">Name</label>
-                    <input type="text" id="contact-name" name="name" required placeholder="Your name">
-                    <label for="contact-email">Email</label>
-                    <input type="email" id="contact-email" name="email" required placeholder="your@email.com">
-                    <label for="contact-message">Message</label>
-                    <textarea id="contact-message" name="message" required rows="5" placeholder="Your message"></textarea>
-                    <button type="submit" class="btn-primary">Send message</button>
-                </form>
-            </div>
-
-        </section>
-
-        <!-- Footer -->
-        <footer>
-            <div class="social-icons">
-                <a href="https://www.linkedin.com/in/tomgrabowski/" target="_blank" aria-label="LinkedIn" class="social-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                    </svg>
-                </a>
-                <a href="https://www.youtube.com/@CodePathfinder" target="_blank" aria-label="YouTube" class="social-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                    </svg>
-                </a>
-            </div>
-            <div class="footer-links">
-                <a href="portfolio.html">Full Portfolio</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </footer>
-    </div>
-</body>
-</html>
+<section id="projects">
+<h2>Built with AI</h2>
+<div class="cards">
+{% for p in site.data.projects %}{% unless p.draft %}
+<a class="card" href="/projects/"><strong>{{ p.name }}</strong><span>{{ p.description }}</span><span class="muted">{{ p.status }}, {{ p.year }}</span></a>
+{% endunless %}{% endfor %}
+</div>
+<a class="more" href="/projects/">See all projects</a>
+</section>

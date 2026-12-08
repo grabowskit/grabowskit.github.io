@@ -1,0 +1,44 @@
+---
+layout: default
+---
+<article class="work">
+<p class="crumb"><a href="/#work">Work</a></p>
+<h1>{{ page.title }}</h1>
+<p class="lede">{{ page.role }}<br><span class="muted">{{ page.years }}</span></p>
+<div class="prose">
+{{ content }}
+</div>
+{% capture vids %}{% for v in page.links %}{% if v.youtube %}
+<a class="video" href="https://www.youtube.com/watch?v={{ v.youtube }}">
+<img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+<span class="title">{{ v.title }}</span>
+<span class="muted">{{ v.date }}</span>
+</a>
+{% endif %}{% endfor %}{% endcapture %}
+{% assign vids_check = vids | strip %}
+{% if vids_check != "" %}
+<section>
+<h2>Videos</h2>
+<div class="videos">{{ vids }}</div>
+</section>
+{% endif %}
+{% capture reads %}{% for l in page.links %}{% unless l.youtube %}
+<li class="row"><a href="{{ l.url }}"><span class="kind">{{ l.type }}</span><span class="main"><span class="title">{{ l.title }}</span>{% if l.note %}<span class="blurb">{{ l.note }}</span>{% endif %}</span><span class="meta">{{ l.date }}</span></a></li>
+{% endunless %}{% endfor %}{% endcapture %}
+{% assign reads_check = reads | strip %}
+{% if reads_check != "" %}
+<section>
+<h2>Writing and talks</h2>
+<ul class="rows">{{ reads }}</ul>
+</section>
+{% endif %}
+{% assign works = site.work | sort: "order" %}
+<section>
+<h2>More work</h2>
+<div class="cards">
+{% for w in works %}{% unless w.url == page.url %}
+<a class="card" href="{{ w.url }}"><strong>{{ w.title }}</strong><span>{{ w.card }}</span><span class="muted">{{ w.years }}</span></a>
+{% endunless %}{% endfor %}
+</div>
+</section>
+</article>

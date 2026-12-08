@@ -1,0 +1,24 @@
+# One entry per project. Set draft: true to keep an entry off the site until it's ready.
+# Optional fields: url (live link), post (link to the write-up), videos (list of title + youtube id).
+
+- name: Workout tracker
+  description: A rep and set tracker that runs in the browser and syncs through a private GitHub repo. Built to keep a daily streak going.
+  status: In progress
+  year: 2026
+  url:
+  post:
+
+- name: Network monitor (netmon)
+  description: A bash script running every 10 seconds on a Mac mini that probes each hop of a home network (router, mesh nodes, ISP gateway, DNS, and HTTPS) and captures incident snapshots to isolate silent outages.
+  status: In progress
+  year: 2026
+
+- name: CodePathfinder
+  description: A semantic code search and context layer that helps AI navigate a codebase, so code knowledge is open to more than the developers who wrote it.
+  status: Archived
+  year: 2025
+  videos:
+    - title: CodePathfinder introduction
+      youtube: 5gYaEsZvZ4A
+    - title: Skills and GitHub additions to CodePathfinder
+      youtube: zb2CJUskLgg

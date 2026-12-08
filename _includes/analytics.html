@@ -1,0 +1,19 @@
+{% if site.posthog_key and site.posthog_key != "" %}
+<script>
+  (function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = '{{ site.posthog_host }}'.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js';
+    s.onload = function () {
+      if (!window.posthog) return;
+      window.posthog.init('{{ site.posthog_key }}', {
+        api_host: '{{ site.posthog_host }}',
+        person_profiles: 'always',
+        capture_pageview: true,
+        capture_pageleave: true
+      });
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+{% endif %}
