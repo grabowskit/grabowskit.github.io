@@ -10,6 +10,10 @@ linkedin: https://www.linkedin.com/in/tomgrabowski/
 github: https://github.com/grabowskit
 youtube: https://www.youtube.com/@CodePathfinder
 
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
 permalink: /blog/:title/
 collections:
   work:

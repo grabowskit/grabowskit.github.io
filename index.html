@@ -17,11 +17,13 @@ description: Tom's Notebook. Notes, side projects, and write-ups on how I'm usin
 <li class="row" data-default><a href="{{ post.url }}"><span class="kind">Post</span><span class="main"><span class="title">{{ post.title }}</span><span class="blurb">{{ post.description | default: post.excerpt | strip_html | truncate: 140 }}</span></span><span class="meta">{{ post.date | date: "%b %Y" }}</span></a></li>
 {% endfor %}
 {% for p in site.data.projects %}{% unless p.draft %}
-<li class="row" data-default><a href="/projects/"><span class="kind">Project</span><span class="main"><span class="title">{{ p.name }}</span><span class="blurb">{{ p.description }}</span></span><span class="meta">{{ p.status }}</span></a></li>
+<li class="row" hidden><a href="/projects/#{{ p.name | slugify }}"><span class="kind">Project</span><span class="main"><span class="title">{{ p.name }}</span><span class="blurb">{{ p.description }}</span></span><span class="meta">{{ p.status }}</span></a></li>
 {% endunless %}{% endfor %}
-{% for w in works %}{% for l in w.links %}
+{% for w in works %}
+<li class="row" hidden><a href="{{ w.url }}"><span class="kind">Work</span><span class="main"><span class="title">{{ w.title }}</span><span class="blurb">{{ w.role }}. {{ w.card }}</span></span><span class="meta">{{ w.years }}</span></a></li>
+{% for l in w.links %}
 {% if l.youtube %}{% assign href = "https://www.youtube.com/watch?v=" | append: l.youtube %}{% else %}{% assign href = l.url %}{% endif %}
-<li class="row"{% if l.featured %} data-default{% endif %}><a href="{{ href }}"><span class="kind">{{ l.type }}</span><span class="main"><span class="title">{{ l.title }}</span>{% if l.note %}<span class="blurb">{{ l.note }}</span>{% endif %}</span><span class="meta">{{ w.short }}, {{ l.date }}</span></a></li>
+<li class="row"{% if l.featured %} data-default{% else %} hidden{% endif %}><a href="{{ href }}"><span class="kind">{{ l.type }}</span><span class="main"><span class="title">{{ l.title }}</span>{% if l.note %}<span class="blurb">{{ l.note }}</span>{% endif %}</span><span class="meta">{{ w.short }}, {{ l.date }}</span></a></li>
 {% endfor %}{% endfor %}
 </ul>
 <p id="empty" class="empty" hidden>Nothing matches that. Clear the search to see the highlights again.</p>
@@ -40,7 +42,7 @@ description: Tom's Notebook. Notes, side projects, and write-ups on how I'm usin
 <h2>Built with AI</h2>
 <div class="cards">
 {% for p in site.data.projects %}{% unless p.draft %}
-<a class="card" href="/projects/"><strong>{{ p.name }}</strong><span>{{ p.description }}</span><span class="muted">{{ p.status }}, {{ p.year }}</span></a>
+<a class="card" href="/projects/#{{ p.name | slugify }}"><strong>{{ p.name }}</strong><span>{{ p.description }}</span><span class="muted">{{ p.status }}, {{ p.year }}</span></a>
 {% endunless %}{% endfor %}
 </div>
 <a class="more" href="/projects/">See all projects</a>
