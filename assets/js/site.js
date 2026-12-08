@@ -42,14 +42,23 @@
     return 'other';
   }
 
-  document.addEventListener('click', function (e) {
+  function linkText(a) {
+    var el = a.querySelector('.title, strong');
+    var raw = (el ? el.textContent : '') || a.textContent || '';
+    raw = raw.replace(/\s+/g, ' ').trim();
+    if (!raw) raw = (a.getAttribute('aria-label') || '').trim();
+    return raw.slice(0, 100);
+  }
+
+  function trackLink(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || !window.posthog) return;
     var url;
     try { url = new URL(a.href, location.href); } catch (err) { return; }
     var props = {
       url: url.href,
-      link_text: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 100),
+      link_text: linkText(a),
       page: location.pathname
     };
     var opts = { transport: 'sendBeacon' };
@@ -64,5 +73,8 @@
       props.destination = destination(url.hostname);
       window.posthog.capture('outbound_link_clicked', props, opts);
     }
-  }, true);
+  }
+
+  document.addEventListener('click', trackLink, true);
+  document.addEventListener('auxclick', trackLink, true);
 })();

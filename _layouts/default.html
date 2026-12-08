@@ -3,8 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-<meta name="description" content="{{ page.description | default: site.description | strip_html | escape }}">
+{% assign page_title = page.title | default: "Tom's Notebook" %}
+{% capture fallback_desc %}{% if page.role and page.card %}{{ page.role }} — {{ page.card }}{% elsif page.card %}{{ page.card }}{% else %}{{ site.description }}{% endif %}{% endcapture %}
+{% assign meta_desc = page.description | default: fallback_desc | strip_html | strip_newlines | strip | escape %}
+{% assign canonical = page.url | replace: "index.html", "" | absolute_url %}
+{% assign og_image = "/assets/img/tomg-circle.jpg" | absolute_url %}
+<title>{{ page_title }} | {{ site.title }}</title>
+<meta name="description" content="{{ meta_desc }}">
+{% unless page.url == "/404.html" %}
+<link rel="canonical" href="{{ canonical }}">
+{% endunless %}
+<meta property="og:site_name" content="Tom's Notebook">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ meta_desc }}">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ meta_desc }}">
+<meta name="twitter:image" content="{{ og_image }}">
+{% feed_meta %}
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/favicon-180.png">
@@ -18,12 +38,12 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <nav class="nav" aria-label="Main">
-<a class="brand" href="/"><img src="/assets/img/tomg-circle.png" alt="" width="40" height="40">Tom Grabowski</a>
+<a class="brand" href="/"><img src="/assets/img/tomg-circle.jpg" alt="" width="40" height="40">Tom Grabowski</a>
 <div class="nav-links">
-<a href="/blog/">Writing</a>
-<a href="/projects/">Projects</a>
-<a href="/#work">Work</a>
-<a href="/about/">About</a>
+<a href="/#work"{% if page.collection == "work" %} aria-current="page"{% endif %}>Work</a>
+<a href="/projects/"{% if page.url == "/projects/" %} aria-current="page"{% endif %}>Projects</a>
+<a href="/blog/"{% if page.url == "/blog/" or page.layout == "post" %} aria-current="page"{% endif %}>Writing</a>
+<a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
 </div>
 </nav>
 <main id="main">
