@@ -18,7 +18,7 @@ description: Things I've built with AI.
 {% if p.url or p.repo or p.post or p.videos %}
 <span class="links">
 {% if p.url %}<a href="{{ p.url }}">Open it</a>{% endif %}
-{% if p.repo %}<a href="{{ p.repo }}">View the code</a>{% endif %}
+{% if p.repo %}<a href="{{ p.repo }}">View the code on GitHub</a>{% endif %}
 {% if p.post %}<a href="{{ p.post }}">Read the write-up</a>{% endif %}
 {% for v in p.videos %}<a href="https://www.youtube.com/watch?v={{ v.youtube }}">Watch: {{ v.title }}</a>{% endfor %}
 </span>
