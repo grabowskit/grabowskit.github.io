@@ -1,5 +1,5 @@
 # One entry per project. Set draft: true to keep an entry off the site until it's ready.
-# Optional fields: url (live link), post (link to the write-up), videos (list of title + youtube id).
+# Optional fields: url (live link), repo (source code), post (link to the write-up), videos (list of title + youtube id).
 
 - name: Workout tracker
   description: A rep and set tracker that runs in the browser and syncs through a private GitHub repo. Built to keep a daily streak going.
@@ -9,9 +9,10 @@
   post:
 
 - name: Network monitor (netmon)
-  description: A bash script running every 10 seconds on a Mac mini that probes each hop of a home network (router, mesh nodes, ISP gateway, DNS, and HTTPS) and captures incident snapshots to isolate silent outages.
+  description: "A small bash network monitor for macOS that runs under launchd every 10 seconds and tests each hop on its own: local router, mesh nodes, ISP gateway, public IPs, DNS through the router and direct, a raw TCP connect, and HTTPS to two unrelated sites. Results go to a daily CSV, and when two cycles in a row fail it opens an incident and saves a diagnostic snapshot. I built it because my internet kept dying while Wi-Fi stayed up and the router app said everything looked good. Instead of asking Claude for a fix, I had it build an instrument, and the per-hop data showed the router was still forwarding packets but had stopped completing new TCP connections, which traced back to its QoS feature. Next up: device inventory, a UI, and longer-term performance tracking. Open source under the MIT license."
   status: In progress
   year: 2026
+  repo: https://github.com/grabowskit/netmon
 
 - name: CodePathfinder
   description: A semantic code search and context layer that helps AI navigate a codebase, so code knowledge is open to more than the developers who wrote it.
