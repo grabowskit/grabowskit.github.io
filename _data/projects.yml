@@ -9,7 +9,7 @@
   post:
 
 - name: Network monitor (netmon)
-  description: "A small bash network monitor for macOS that runs under launchd every 10 seconds and tests each hop on its own: local router, mesh nodes, ISP gateway, public IPs, DNS through the router and direct, a raw TCP connect, and HTTPS to two unrelated sites. Results go to a daily CSV, and when two cycles in a row fail it opens an incident and saves a diagnostic snapshot. I built it because my internet kept dying while Wi-Fi stayed up and the router app said everything looked good. Instead of asking Claude for a fix, I had it build an instrument, and the per-hop data showed the router was still forwarding packets but had stopped completing new TCP connections, which traced back to its QoS feature. Next up: device inventory, a UI, and longer-term performance tracking. Open source under the MIT license."
+  description: A bash script for macOS that tests every hop of my internet connection every 10 seconds and snapshots each outage. The data showed my "everything looks good" router had stopped opening new connections because of its QoS feature.
   status: In progress
   year: 2026
   repo: https://github.com/grabowskit/netmon
