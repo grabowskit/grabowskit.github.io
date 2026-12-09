@@ -40,7 +40,8 @@ description: Tom's Notebook. Notes, side projects, and write-ups on how I'm usin
 <h2>Built with AI</h2>
 <div class="cards">
 {% for p in site.data.projects %}{% unless p.draft %}
-<a class="card" href="/projects/"><strong>{{ p.name }}</strong><span>{{ p.description }}</span><span class="muted">{{ p.status }}, {{ p.year }}</span></a>
+{% if p.repo %}<div class="card"><strong><a href="/projects/">{{ p.name }}</a></strong><span>{{ p.description }}</span><span class="muted">{{ p.status }}, {{ p.year }}</span><span class="links"><a href="{{ p.repo }}">View the code on GitHub</a></span></div>
+{% else %}<a class="card" href="/projects/"><strong>{{ p.name }}</strong><span>{{ p.description }}</span><span class="muted">{{ p.status }}, {{ p.year }}</span></a>{% endif %}
 {% endunless %}{% endfor %}
 </div>
 <a class="more" href="/projects/">See all projects</a>
