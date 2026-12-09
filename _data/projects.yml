@@ -2,10 +2,11 @@
 # Optional fields: url (live link), repo (source code), post (link to the write-up), videos (list of title + youtube id).
 
 - name: Workout tracker
-  description: A rep and set tracker that runs in the browser and syncs through a private GitHub repo. Built to keep a daily streak going.
+  description: A daily rep tracker that logs a set in two clicks, keeps an honest streak with planned rest days, and charts consistency over months. It runs in the browser with no dependencies and syncs through a private GitHub repo.
   status: In progress
   year: 2026
   url:
+  repo: https://github.com/grabowskit/workout-tracker
   post:
 
 - name: Network monitor (netmon)
