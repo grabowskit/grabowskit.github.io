@@ -12,7 +12,7 @@ description: Things I've built with AI.
 <div class="cards">
 {% for p in site.data.projects %}{% unless p.draft %}
 <div class="card">
-<strong>{{ p.name }}</strong>
+<strong>{% if p.repo %}<a href="{{ p.repo }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</strong>
 <span>{{ p.description }}</span>
 <span class="muted">{{ p.status }}, {{ p.year }}</span>
 {% if p.url or p.repo or p.post or p.videos %}

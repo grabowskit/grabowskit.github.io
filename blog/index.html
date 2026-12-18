@@ -12,7 +12,7 @@ description: Posts on building products and solving problems with AI.
 {% if site.posts.size > 0 %}
 <ul class="rows">
 {% for post in site.posts %}
-<li class="row"><a href="{{ post.url }}"><span class="kind">Post</span><span class="main"><span class="title">{{ post.title }}</span><span class="blurb">{{ post.description | default: post.excerpt | strip_html | truncate: 160 }}</span></span><span class="meta">{{ post.date | date: "%b %-d, %Y" }}</span></a></li>
+<li class="row"><a href="{{ post.url }}"><span class="kind">Blog</span><span class="main"><span class="title">{{ post.title }}</span><span class="blurb">{{ post.description | default: post.excerpt | strip_html | truncate: 160 }}</span></span><span class="meta">{{ post.date | date: "%b %-d, %Y" }}</span></a></li>
 {% endfor %}
 </ul>
 {% else %}
