@@ -61,6 +61,41 @@ a.card:hover .muted { color: var(--line); }
 .card .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-weight: 600; }
 .more { align-self: flex-start; font-size: 16px; font-weight: 600; padding: 10px 0; }
 
+.project-list { display: flex; flex-direction: column; gap: 20px; }
+.project { display: flex; flex-direction: column; gap: 14px; padding: 24px 28px; background: var(--wash); border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: 24px; }
+.project:target { border-color: var(--accent); }
+.project-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.project-head h2 { margin: 0; font-size: 22px; line-height: 1.25; }
+.project-head h2 a { color: var(--ink); text-decoration: none; }
+.project-head h2 a:hover { color: var(--accent); text-decoration: underline; }
+.project-meta { font-size: 14px; font-weight: 500; color: var(--soft); font-variant-numeric: tabular-nums; }
+.project-summary { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink); max-width: 68ch; }
+.project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 15px; font-weight: 600; }
+.project-details { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 2px; }
+.project-toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--accent); list-style: none; padding: 6px 0; }
+.project-toggle::-webkit-details-marker { display: none; }
+.project-toggle:hover { color: var(--ink); }
+.project-toggle svg { flex: 0 0 auto; transition: transform 140ms ease; }
+.project-details[open] > .project-toggle svg { transform: rotate(90deg); }
+.project-toggle .toggle-less { display: none; }
+.project-details[open] > .project-toggle .toggle-more { display: none; }
+.project-details[open] > .project-toggle .toggle-less { display: inline; }
+.project-body { display: flex; flex-direction: column; gap: 22px; padding-top: 18px; }
+.project-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; }
+.project-note h3, .project-block h3 { margin: 0 0 8px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--soft); }
+.project-note p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.project-highlights { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.project-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.shot { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.shot a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); transition: border-color 140ms ease; }
+.shot a:hover { border-color: var(--accent); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption, .terminal-wrap figcaption { font-size: 13px; line-height: 1.45; color: var(--soft); }
+.terminal-wrap { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.terminal { border-radius: 10px; overflow: hidden; border: 1px solid #263445; background: #111923; color: #E5EDF6; }
+.terminal-bar { display: flex; align-items: center; padding: 9px 14px; background: #1A2533; border-bottom: 1px solid #263445; font-size: 12px; font-weight: 600; color: #9FB0C4; }
+.terminal pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; line-height: 1.6; color: #E5EDF6; }
+
 .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
 .video { display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none; font-size: 15px; }
 .video img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 6px; background: var(--wash); }
@@ -108,9 +143,11 @@ a.card:hover .muted { color: var(--line); }
   .about-hero img { width: 112px; height: 112px; }
   .social-links { gap: 10px; }
   .social-links .btn { padding: 10px 16px; font-size: 15px; min-height: 44px; }
+  .project { padding: 20px; }
+  .project-shots { grid-template-columns: 1fr; }
   .footer { gap: 8px 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .card, .btn, .social-icon { transition: none; }
+  .card, .btn, .social-icon, .project-toggle svg, .shot a { transition: none; }
 }

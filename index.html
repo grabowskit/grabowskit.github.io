@@ -37,11 +37,11 @@ description: Tom's Notebook. Notes, side projects, and write-ups on how I'm usin
 </section>
 
 <section id="projects">
-<h2>Built with AI</h2>
+<h2>Shared projects</h2>
 <div class="cards">
 {% for p in site.data.projects %}{% unless p.draft %}
 <a class="card" href="{{ p.repo | default: '/projects/' }}"><strong>{{ p.name }}</strong><span>{{ p.description }}</span><span class="muted">{{ p.status }}, {{ p.year }}</span>{% if p.repo %}<span class="links"><span>View the code on GitHub</span></span>{% endif %}</a>
 {% endunless %}{% endfor %}
 </div>
-<a class="more" href="/projects/">See all projects</a>
+<a class="more" href="/projects/">See project details and previews</a>
 </section>

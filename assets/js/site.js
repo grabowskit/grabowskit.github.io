@@ -66,3 +66,15 @@
     }
   }, true);
 })();
+
+// Expand a project's details panel automatically when navigated to via #hash.
+(function () {
+  function openTargetProject() {
+    if (!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    var details = el && el.querySelector('details.project-details');
+    if (details) details.open = true;
+  }
+  window.addEventListener('hashchange', openTargetProject);
+  openTargetProject();
+})();
