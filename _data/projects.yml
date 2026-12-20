@@ -1,5 +1,11 @@
 # One entry per project. Set draft: true to keep an entry off the site until it's ready.
-# Optional fields: url (live link), repo (source code), post (link to the write-up), videos (list of title + youtube id).
+# Optional fields:
+#   url (live link), repo (source code), post (link to the write-up),
+#   problem (what problem this solves), usage (how it's used day-to-day),
+#   highlights (short bullet list),
+#   images (list of { src, alt, caption }),
+#   terminal ({ title, caption, lines }),
+#   videos (list of { title, youtube }).
 
 - name: Workout tracker
   description: A daily rep tracker that logs a set in two clicks, keeps an honest streak with planned rest days, and charts consistency over months. It runs in the browser with no dependencies and syncs through a private GitHub repo.
@@ -8,17 +14,59 @@
   url:
   repo: https://github.com/grabowskit/workout-tracker
   post:
+  problem: Most habit and workout trackers either take too many taps to log a quick set between meetings or wipe out months of momentum when you take a planned rest day or miss a single session.
+  usage: I keep it open in the browser to log sets of pushups, squats, sit-ups, and planks in under five seconds. Writes land locally in IndexedDB first and sync in the background as append-only JSONL files in a private GitHub repo I own.
+  highlights:
+    - Two-click rep logging with quick-add buttons, custom amounts, and one-click undo
+    - Gradual strength score (13-day half-life) and planned rest days that hold a streak without breaking it
+    - Plain HTML, CSS, and ES modules with hand-written SVG charts and zero third-party dependencies
+  images:
+    - src: /assets/img/projects/workout-tracker-main.png
+      alt: Workout tracker daily list with strength rings, 7-day rep grid, and quick-add popover
+      caption: Daily list showing strength rings, 7-day rep totals, and the two-click quick-add popover.
+    - src: /assets/img/projects/workout-tracker-detail.png
+      alt: Workout tracker exercise detail view with strength trend, weekly history, 26-week calendar heatmap, best streaks, and weekday frequency
+      caption: Exercise detail view with strength trend, weekly history, 26-week calendar heatmap, and streaks.
 
 - name: Network monitor (netmon)
   description: A bash script for macOS that tests every hop of my internet connection every 10 seconds and snapshots each outage. The data showed my "everything looks good" router had stopped opening new connections because of its QoS feature.
   status: In progress
   year: 2026
   repo: https://github.com/grabowskit/netmon
+  problem: My home connection kept stalling while the router's own app insisted everything was healthy. Standard speed tests and single-target pings couldn't separate a router bug from an ISP outage or DNS failure.
+  usage: Runs continuously in the background on macOS via launchd with no sudo or external dependencies. Every 10 seconds it probes each layer in parallel, classifies failures by the lowest broken hop, and saves a diagnostic snapshot when an outage starts and recovers.
+  highlights:
+    - Parallel probes across the LAN gateway, first ISP hop, public IPs (1.1.1.1, 8.8.8.8, 9.9.9.9), router vs. direct DNS, bare TCP :443, and HTTPS
+    - Classifies every cycle by lowest failing layer (LAN_DOWN, WAN_DOWN, DNS_ROUTER_DOWN, TCP_FAIL, HTTP_FAIL, DEGRADED, or OK)
+    - Automatically saves incident snapshots (routes, DHCP lease, DNS, curl timings, traceroute) on outage start and recovery
+  terminal:
+    title: logs/events.log (sample output)
+    caption: Illustrative log showing pings and DNS staying healthy while new TCP and HTTPS connections fail (TCP_FAIL).
+    lines: |
+      2026-12-04 14:12:00 START netmon pid 4821 interval 10s
+      2026-12-04 14:12:10 INFO default gateway detected on en0
+      2026-12-04 14:12:20 INFO first ISP hop discovered; WAN hop probe enabled
+      2026-12-04 16:41:30 OUTAGE_START TCP_FAIL gw_ms=1.8 wan_hop_ms=9.4 public_ok=3/3 dns_router=1 dns_direct=1 http_apple=000 http_google=000 tcp_443=0 lan_down=none
+      2026-12-04 16:43:50 OUTAGE_END after ~140s (last failing layer: TCP_FAIL)
 
 - name: CodePathfinder
-  description: A semantic code search and context layer that helps AI navigate a codebase, so code knowledge is open to more than the developers who wrote it.
+  description: A semantic code indexing and search platform with MCP integration. It parses GitHub repos with Tree-sitter, indexes them in Elasticsearch with ELSER, and exposes 48 tools for code search, tasks, docs, skills, and memories to AI assistants.
   status: Archived
   year: 2025
+  repo: https://github.com/grabowskit/codepathfinder
+  problem: Code is ground truth for product, engineering, and support decisions, yet it stays siloed with the developers who wrote it—and AI assistants struggle to navigate multi-repo codebases without structured context.
+  usage: A self-hosted workspace I built to index GitHub repositories and connect them to Claude Desktop and Claude Code over Streamable HTTP MCP. It pairs semantic code search with project docs, tasks, reusable skills, and a CLI (cpf) that syncs curated facts into AGENTS.md and CLAUDE.md.
+  highlights:
+    - Node.js Tree-sitter indexer feeding per-project Elasticsearch indices with ELSER semantic search
+    - Django web app and 48-tool MCP server for code search, GitHub ops, tasks, docs, skills, and memories
+    - cpf CLI that syncs pinned project context into AGENTS.md and CLAUDE.md for coding agents
+  images:
+    - src: /assets/img/projects/codepathfinder-dashboard.png
+      alt: CodePathfinder dashboard showing indexed repositories, tasks due today, inbox, and sidebar navigation
+      caption: Workspace dashboard tracking indexed repositories, open tasks, and recent documents.
+    - src: /assets/img/projects/codepathfinder-project.png
+      alt: CodePathfinder project detail page showing active Code Search, Tasks, and Documents modules and indexing progress
+      caption: Project detail view showing active modules and Tree-sitter/ELSER indexing progress.
   videos:
     - title: CodePathfinder introduction
       youtube: 5gYaEsZvZ4A

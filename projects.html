@@ -1,29 +1,105 @@
 ---
 layout: default
-title: Projects
+title: Shared projects
 permalink: /projects/
-description: Things I've built with AI.
+description: Tools and side projects I've shared publicly, with notes on the problems they solve, how I use them, and sample UIs.
 ---
 <header class="hero">
-<h1>Things I've built with AI</h1>
-<p class="lede">Side projects where an AI model did most of the typing and I did the deciding. Each one gets a short description, and a write-up when there's a story worth telling.</p>
+<h1>Shared projects</h1>
+<p class="lede">Tools and side projects I've shared publicly. Expand any project below to see what problem it solves, how I use it, and a sample UI or demo.</p>
 </header>
 <section>
-<div class="cards">
+<div class="project-list">
 {% for p in site.data.projects %}{% unless p.draft %}
-<div class="card">
-<strong>{% if p.repo %}<a href="{{ p.repo }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</strong>
-<span>{{ p.description }}</span>
-<span class="muted">{{ p.status }}, {{ p.year }}</span>
-{% if p.url or p.repo or p.post or p.videos %}
-<span class="links">
+<article class="project" id="{{ p.name | slugify }}">
+<div class="project-head">
+<h2>{% if p.repo %}<a href="{{ p.repo }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h2>
+<span class="project-meta">{{ p.status }} &middot; {{ p.year }}</span>
+</div>
+<p class="project-summary">{{ p.description }}</p>
+{% if p.url or p.repo or p.post %}
+<div class="project-actions">
 {% if p.url %}<a href="{{ p.url }}">Open it</a>{% endif %}
 {% if p.repo %}<a href="{{ p.repo }}">View the code on GitHub</a>{% endif %}
 {% if p.post %}<a href="{{ p.post }}">Read the write-up</a>{% endif %}
-{% for v in p.videos %}<a href="https://www.youtube.com/watch?v={{ v.youtube }}">Watch: {{ v.title }}</a>{% endfor %}
-</span>
+</div>
+{% endif %}
+{% if p.problem or p.usage or p.highlights or p.images or p.terminal or p.videos %}
+<details class="project-details">
+<summary class="project-toggle">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span class="toggle-more">Show details &amp; preview</span>
+<span class="toggle-less">Hide details</span>
+</summary>
+<div class="project-body">
+{% if p.problem or p.usage %}
+<div class="project-notes">
+{% if p.problem %}
+<div class="project-note">
+<h3>The problem</h3>
+<p>{{ p.problem }}</p>
+</div>
+{% endif %}
+{% if p.usage %}
+<div class="project-note">
+<h3>How I use it</h3>
+<p>{{ p.usage }}</p>
+</div>
 {% endif %}
 </div>
+{% endif %}
+{% if p.highlights %}
+<div class="project-block">
+<h3>What's inside</h3>
+<ul class="project-highlights">
+{% for item in p.highlights %}
+<li>{{ item }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+{% if p.images %}
+<div class="project-block">
+<h3>Sample UI</h3>
+<div class="project-shots">
+{% for img in p.images %}
+<figure class="shot">
+<a href="{{ img.src }}"><img src="{{ img.src }}" alt="{{ img.alt }}" loading="lazy"></a>
+{% if img.caption %}<figcaption>{{ img.caption }}</figcaption>{% endif %}
+</figure>
+{% endfor %}
+</div>
+</div>
+{% endif %}
+{% if p.terminal %}
+<div class="project-block">
+<h3>Sample output</h3>
+<figure class="terminal-wrap">
+<div class="terminal">
+<div class="terminal-bar"><span>{{ p.terminal.title }}</span></div>
+<pre><code>{{ p.terminal.lines | strip | escape }}</code></pre>
+</div>
+{% if p.terminal.caption %}<figcaption>{{ p.terminal.caption }}</figcaption>{% endif %}
+</figure>
+</div>
+{% endif %}
+{% if p.videos %}
+<div class="project-block">
+<h3>Videos</h3>
+<div class="videos">
+{% for v in p.videos %}
+<a class="video" href="https://www.youtube.com/watch?v={{ v.youtube }}">
+<img src="https://img.youtube.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+<span class="title">{{ v.title }}</span>
+</a>
+{% endfor %}
+</div>
+</div>
+{% endif %}
+</div>
+</details>
+{% endif %}
+</article>
 {% endunless %}{% endfor %}
 </div>
 </section>
