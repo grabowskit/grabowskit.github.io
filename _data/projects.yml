@@ -51,7 +51,7 @@
 
 - name: CodePathfinder
   description: A semantic code indexing and search platform with MCP integration. It parses GitHub repos with Tree-sitter, indexes them in Elasticsearch with ELSER, and exposes 48 tools for code search, tasks, docs, skills, and memories to AI assistants.
-  status: Archived
+  status: Active
   year: 2025
   repo: https://github.com/grabowskit/codepathfinder
   problem: Code is ground truth for product, engineering, and support decisions, yet it stays siloed with the developers who wrote it—and AI assistants struggle to navigate multi-repo codebases without structured context.
@@ -67,8 +67,3 @@
     - src: /assets/img/projects/codepathfinder-project.png
       alt: CodePathfinder project detail page showing active Code Search, Tasks, and Documents modules and indexing progress
       caption: Project detail view showing active modules and Tree-sitter/ELSER indexing progress.
-  videos:
-    - title: CodePathfinder introduction
-      youtube: 5gYaEsZvZ4A
-    - title: Skills and GitHub additions to CodePathfinder
-      youtube: zb2CJUskLgg
