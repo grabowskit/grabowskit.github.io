@@ -8,7 +8,7 @@ posthog_host: https://us.i.posthog.com
 
 linkedin: https://www.linkedin.com/in/tomgrabowski/
 github: https://github.com/grabowskit
-youtube: https://www.youtube.com/@CodePathfinder
+# youtube:
 
 permalink: /blog/:title/
 collections:
